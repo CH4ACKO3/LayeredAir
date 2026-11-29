@@ -17,8 +17,8 @@ internal static class ShipAtmosphereTransport
     static List<ShipGasPayload> flights = new();
     static readonly HashSet<Map> packedMaps = new();
     static readonly HashSet<object> packedGases = new();
-    internal static bool IsPacked(Map map) => PrototypeMod.Settings?.enabled == true && packedMaps.Contains(map);
-    internal static bool IsPackedGas(object gas) => PrototypeMod.Settings?.enabled == true && packedGases.Contains(gas);
+    internal static bool IsPacked(Map map) => PrototypeMod.Settings.enabled && packedMaps.Contains(map);
+    internal static bool IsPackedGas(object gas) => PrototypeMod.Settings.enabled && packedGases.Contains(gas);
     static void RefreshPackedMaps()
     {
         packedMaps.Clear(); packedGases.Clear();

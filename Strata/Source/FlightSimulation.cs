@@ -183,7 +183,7 @@ internal static class FlightSimulation
             float fraction = (float)(1 - Math.Exp(-4 * area * ticks / 60.0 / room.volume));
             if (room.pressure > p.outsidePressure)
             {
-                float ratio = room.pressure > 0 ? (room.pressure + (p.outsidePressure - room.pressure) * fraction) / room.pressure : 1;
+                float ratio = (room.pressure + (p.outsidePressure - room.pressure) * fraction) / room.pressure;
                 room.pressure *= ratio; room.vapor *= ratio; room.mist *= ratio;
                 for (int g = 0; g < room.gases.Count; g++) room.gases[g] *= ratio;
             }
@@ -201,7 +201,7 @@ internal static class FlightSimulation
         if (dose <= 0) return;
         if (outside < 1000)
         {
-            float added = Math.Clamp(dose * 100000, 0, Math.Max(0, 100000 - r.pressure));
+            float added = Math.Min(dose * 100000, Math.Max(0, 100000 - r.pressure));
             if (added > 0) { r.oxygen = (r.oxygen * r.pressure + 100 * added) / (r.pressure + added); r.pressure += added; }
             else r.oxygen = Math.Min(100, r.oxygen + dose * 100);
         }

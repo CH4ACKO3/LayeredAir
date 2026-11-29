@@ -63,14 +63,14 @@ internal static class DeviceTopology
                 if (SmokeVentUtility.ExhaustOpensIntoDuct(vent.parent, out var network))
                 {
                     var ports = NetworkPorts(layer, network).Where(p => p.GetRoom(layer.Map) != inlet.GetRoom(layer.Map)).ToArray();
-                    foreach (var port in ports) Add(topology, layer, inlet, port, .35 * vent.Props.ventPower / Math.Max(1, ports.Length), Math.Max(1, network.Count), head, true);
+                    foreach (var port in ports) Add(topology, layer, inlet, port, .35 * vent.Props.ventPower / ports.Length, network.Count, head, true);
                 }
                 else Add(topology, layer, inlet, SmokeVentUtility.ExhaustCell(vent.parent), .35 * vent.Props.ventPower, 2, head, true);
             }
             GasPipeUtility.ForEachNetwork(layer.Map, network =>
             {
                 var ports = NetworkPorts(layer, network).ToArray();
-                for (int i = 1; i < ports.Length; i++) Add(topology, layer, ports[0], ports[i], .25, Math.Max(1, network.Count), 0);
+                for (int i = 1; i < ports.Length; i++) Add(topology, layer, ports[0], ports[i], .25, network.Count, 0);
             });
         }
     }

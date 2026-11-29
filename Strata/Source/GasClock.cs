@@ -33,7 +33,6 @@ internal static class GasClock
     internal static bool Ready => task?.IsCompleted == true;
     internal static void Start(Layer[] selected)
     {
-        if (Pending) throw new InvalidOperationException("A gas epoch is still pending.");
         layers = selected;
         int interval = Math.Max(1, AtmosphereOverhaul.AtmosphereOverhaulSettings.SimulationIntervalTicks);
         float dt = selected.Min(l => l.Settings.TimeStep);

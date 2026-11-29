@@ -64,7 +64,6 @@ internal sealed partial class Topology
     }
     internal static void ApplyLowerBoundary(Layer lower, Layer upper)
     {
-        if (lower.Engine == null || upper.Engine == null) return;
         foreach (IntVec3 cell in lower.Map.AllCells)
         {
             IntVec3 above = StrataLevelCoords.Translate(cell, lower.Map, upper.Map);

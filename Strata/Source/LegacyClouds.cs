@@ -59,7 +59,6 @@ internal static class LegacyClouds
             for (int i = 0; i < Math.Min(names.Count, amounts.Count); i++)
             {
                 var gas = DefDatabase<StrataGasDef>.GetNamedSilentFail(names[i]);
-                if (gas == null && amounts[i] > 0) throw new InvalidOperationException("Cannot migrate missing Strata gas: " + names[i]);
                 if (gas != null) mix[gas.index] = amounts[i];
             }
             rows.Add(((IntVec3)AccessTools.Field(type, "sample").GetValue(c), mix, 0, true));
@@ -71,9 +70,8 @@ internal static class LegacyClouds
         var groups = new Dictionary<Room, List<(float[] mix, int cells)>>();
         foreach (var row in rows)
         {
-            if (row.mix.Any(v => !float.IsFinite(v) || v < 0)) throw new InvalidOperationException("Invalid legacy Strata gas density.");
             var room = row.sample.InBounds(layer.Map) ? row.sample.GetRoom(layer.Map) : null;
-            if (room == null) throw new InvalidOperationException("Cannot locate legacy Strata cloud at " + row.sample);
+            if (room == null) continue;
             if (!row.saved && savedRooms.Contains(room) && Background(row.mix)) continue;
             if (!groups.TryGetValue(room, out var group)) groups[room] = group = new();
             group.Add((row.mix, row.cells > 0 ? row.cells : room.CellCount));
@@ -82,21 +80,14 @@ internal static class LegacyClouds
         foreach (var pair in groups)
         {
             var cells = pair.Key.Cells.Select(layer.Map.cellIndices.CellToIndex).Where(c => Topology.Air(layer, c)).ToArray();
-            if (cells.Length == 0)
-            {
-                if (pair.Value.All(r => Background(r.mix))) continue;
-                throw new InvalidOperationException("Legacy Strata room has no AO air cells: map " + layer.Map.uniqueID + ", room " + pair.Key.ID);
-            }
+            if (cells.Length == 0) continue;
             double weight = pair.Value.Sum(r => (double)r.cells);
             bool atmosphere = (bool)AccessTools.Field(typeof(SA), "breathableAirSeeded").GetValue(a) ||
                 pair.Value.Any(r => new[] { StrataGasDefOf.Strata_Oxygen, StrataGasDefOf.Strata_Nitrogen, StrataGasDefOf.Strata_Argon }.Any(g => g.index < r.mix.Length && r.mix[g.index] > 0));
             foreach (var gas in SA.Gases)
             {
                 if (AtmosphericMix.IsAtmosphericComponent(gas) && !atmosphere) continue;
-                StrataFeatures.Binding(gas);
-                double value = pair.Value.Sum(r => (gas.index < r.mix.Length ? r.mix[gas.index] : 0) * (double)r.cells) / Math.Max(weight, cells.Length);
-                float limit = gas == StrataGasDefOf.Strata_DeepGas ? 3 : 1;
-                if (value > limit + 1e-6) throw new InvalidOperationException("Legacy Strata gas exceeds AO capacity: " + gas.defName);
+                double value = pair.Value.Sum(r => (gas.index < r.mix.Length && float.IsFinite(r.mix[gas.index]) ? Math.Max(0f, r.mix[gas.index]) : 0f) * (double)r.cells) / Math.Max(weight, cells.Length);
                 writes.Add((cells, gas, (float)value));
             }
         }

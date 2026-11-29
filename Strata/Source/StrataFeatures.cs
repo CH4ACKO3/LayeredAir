@@ -83,7 +83,7 @@ internal static class StrataFeatures
     static int[] Cells(Room room, IntVec3? origin = null)
     {
         if (room == null) return Array.Empty<int>();
-        var all = new HashSet<int>(room.Cells.Where(c => c.InBounds(room.Map)).Select(c => room.Map.cellIndices.CellToIndex(c)));
+        var all = new HashSet<int>(room.Cells.Select(c => room.Map.cellIndices.CellToIndex(c)));
         var layer = LayerFor(room.Map);
         if (!origin.HasValue || layer == null) return all.ToArray();
         var start = GenRadial.RadialCellsAround(origin.Value, 1.5f, true).FirstOrDefault(c => c.InBounds(room.Map) && all.Contains(room.Map.cellIndices.CellToIndex(c)) && Topology.Air(layer, room.Map.cellIndices.CellToIndex(c)), IntVec3.Invalid);
@@ -103,7 +103,7 @@ internal static class StrataFeatures
     }
     internal static float Cell(Layer layer, int c, StrataGasDef gas)
     {
-        if (gas == null || layer == null || (uint)c >= (uint)layer.Engine.Size) return 0;
+        if (gas == null) return 0;
         if (gas == StrataGasDefOf.Strata_Oxygen)
         {
             bool held = Monitor.TryEnter(AoAccess.EngineLock(layer.Atmosphere));
@@ -149,7 +149,7 @@ internal static class StrataFeatures
                     {
                         // Strata's fraction dose is measured against one bar of air.
                         float p = AoAccess.AbsolutePressure(e, c);
-                        float added = Math.Clamp(amount * 100000, 0, Math.Max(0, 100000 - p));
+                        float added = Math.Min(amount * 100000, Math.Max(0, 100000 - p));
                         if (added > 0)
                         {
                             value = (old * p + added) / (p + added);

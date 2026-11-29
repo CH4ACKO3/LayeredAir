@@ -65,7 +65,7 @@ public sealed class PrototypeMod : Mod
             AccessTools.Method(typeof(TerrainGrid), "SetTerrain"),
             AccessTools.Method(typeof(EdificeGrid), "Register"),
             AccessTools.Method(typeof(EdificeGrid), "Deregister") })
-            if (method != null) h.Patch(method, postfix: new HarmonyMethod(typeof(Hooks), nameof(Hooks.TopologyChanged)));
+            h.Patch(method, postfix: new HarmonyMethod(typeof(Hooks), nameof(Hooks.TopologyChanged)));
         Log.Message("[StrataAO] Layered atmosphere integration loaded.");
     }
     public override string SettingsCategory() => "CH4_LayeredAir_Settings".Translate();

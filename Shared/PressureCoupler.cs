@@ -132,14 +132,6 @@ internal sealed class PressureCoupler
                 Transfer(f.A, f.B, mix); Transfer(f.B, f.A, mix);
             }
         }
-        // Validate the whole batch before mutating either AO engine.
-        for (int i = 0; i < n; i++)
-        {
-            double heat = remaining[i] * temp[i] + incomingHeat[i];
-            double p = RAir * heat / topology.Nodes[i].Volume;
-            if (!double.IsFinite(p) || p < 0 || !double.IsFinite(remaining[i] + incomingMass[i]))
-                throw new InvalidOperationException("Invalid coupled air transaction at node " + i);
-        }
         for (int i = 0; i < n; i++)
         {
             var node = topology.Nodes[i]; var e = node.Layer.Engine; int c = node.Cell;
@@ -247,16 +239,16 @@ internal sealed class PressureCoupler
         if (initial < 1e-30) { Array.Clear(correction); return; }
         // Reuse the last pressure correction only if it beats a zero initial guess.
         if (!double.IsFinite(warmResidual) || warmResidual >= initial) { Array.Clear(correction); Array.Copy(rhs, residual, rhs.Length); }
+        else if (warmResidual < initial * 1e-10) return;
         for (int i = 0; i < rhs.Length; i++)
         {
             z[i] = residual[i] / diag[i]; direction[i] = z[i]; rz += residual[i] * z[i];
         }
-        if (warmResidual < initial * 1e-10) return;
         for (int iteration = 0; iteration < 100; iteration++)
         {
             Multiply(direction, product); double denominator = 0;
             for (int i = 0; i < rhs.Length; i++) denominator += direction[i] * product[i];
-            if (denominator <= 0 || !double.IsFinite(denominator)) throw new InvalidOperationException("Coupled pressure matrix lost positive definiteness.");
+            if (denominator <= 0 || !double.IsFinite(denominator)) break;
             double alpha = rz / denominator, norm = 0, next = 0;
             for (int i = 0; i < rhs.Length; i++)
             {

@@ -162,10 +162,9 @@ public sealed class BandAtmosphere : MapComponent
     }
     public static void TemperatureRead(IntVec3 c, Map map, bool __result, ref float tempResult)
     {
-        if (__result && map?.GetComponent<BandAtmosphere>() is { Boundary: not null } s && !s.map.GetComponent<ABBandMap>().InGutter(c))
+        if (__result && map.GetComponent<BandAtmosphere>() is { Boundary: not null } s && !map.GetComponent<ABBandMap>().InGutter(c))
         {
-            var e = s.layer.Engine;
-            if (c.InBounds(map) && e.TryGetTemperatureSnapshot(map.cellIndices.CellToIndex(c), out var t)) tempResult = t;
+            if (s.layer.Engine.TryGetTemperatureSnapshot(map.cellIndices.CellToIndex(c), out var t)) tempResult = t;
         }
     }
 

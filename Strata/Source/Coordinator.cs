@@ -31,7 +31,7 @@ public static class Coordinator
     static long Steps;
     public static string Status => failed ? "原型已停止：请检查日志" : Layers == null ? "未接管楼层" :
         $"{Layers.Length} 层，地图 {string.Join(",", Layers.Select(l => l.Map.uniqueID))}，{Topology?.VerticalFaces ?? 0} 个竖直面，{Steps} 步，气体周期 {GasClock.Epoch}，校正 {lastSolveMilliseconds:F2} ms";
-    internal static bool Active => Layers != null && !failed && (PrototypeMod.Settings?.enabled == true || phase != 0);
+    internal static bool Active => Layers != null && !failed && (PrototypeMod.Settings.enabled || phase != 0);
     public static bool Owns(Map map) => Active && Layers.Any(l => l.Map == map);
     internal static bool Owns(AOMap comp) => Active && Layers.Any(l => l.Atmosphere == comp);
     internal static bool CouplingRunning(AOMap comp) => Owns(comp) && CouplingTask?.IsCompleted == false;
@@ -105,7 +105,7 @@ public static class Coordinator
     }
     public static void Tick()
     {
-        if (failed || PrototypeMod.Settings == null || Current.ProgramState != ProgramState.Playing) return;
+        if (failed || Current.ProgramState != ProgramState.Playing) return;
         int tick = Find.TickManager.TicksGame;
         if (lastTick == tick) return; lastTick = tick;
         try
@@ -203,7 +203,6 @@ public static class Coordinator
     }
     public static void RebuildTopology()
     {
-        if (Layers == null || Layers.Any(l => !l.Idle)) throw new InvalidOperationException("All stack AO engines must be idle before rebuilding.");
         CaptureState();
         foreach (var l in Layers)
         {
