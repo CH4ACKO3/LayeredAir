@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework Condition="'$(UseReferencePackages)' == 'true'">net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>CH4AcKO3.AtmosphereFixes</AssemblyName>
+    <DisableImplicitFrameworkReferences Condition="'$(UseReferencePackages)' != 'true'">true</DisableImplicitFrameworkReferences>
+    <NoStdLib Condition="'$(UseReferencePackages)' != 'true'">true</NoStdLib>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <OutputPath>../1.7/Assemblies/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GameDir Condition="'$(GameDir)' == ''">D:/App/Steam/steamapps/common/RimWorld</GameDir>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseReferencePackages)' == 'true'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5021-unstable" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseReferencePackages)' != 'true'">
+    <Reference Include="$(GameDir)/System*.dll" Exclude="$(GameDir)/System.IO.Compression.Native.dll"><Private>false</Private></Reference>
+    <Reference Include="$(GameDir)/mscorlib.dll"><Private>false</Private></Reference>
+    <Reference Include="$(GameDir)/netstandard.dll"><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(GameDir)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityStubs"><HintPath>$(GameDir)/UnityStubs.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="CSparse"><HintPath>../Libraries/Assemblies/CSparse.dll</HintPath><Private>false</Private></Reference>
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" ExcludeAssets="runtime"/>
+  </ItemGroup>
+</Project>

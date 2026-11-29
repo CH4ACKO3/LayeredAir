@@ -1,0 +1,6 @@
+bin/
+obj/
+**/1.7/Assemblies/
+artifacts/
+*.zip
+*.zip.tmp

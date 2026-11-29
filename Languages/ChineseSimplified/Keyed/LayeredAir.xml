@@ -1,0 +1,7 @@
+<LanguageData>
+  <CH4_LayeredAir_Settings>多层大气</CH4_LayeredAir_Settings>
+  <CH4_LayeredAir_Enable>启用跨层大气模拟</CH4_LayeredAir_Enable>
+  <CH4_LayeredAir_StrataDescription>各楼层的 Strata 设备和事件使用 AO 气体。层高为 {0} 米。</CH4_LayeredAir_StrataDescription>
+  <CH4_LayeredAir_Momentum>跨层传递动量和竖向风速</CH4_LayeredAir_Momentum>
+  <CH4_LayeredAir_Settling>让特殊气体按轻重上浮或下沉</CH4_LayeredAir_Settling>
+</LanguageData>

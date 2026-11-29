@@ -1,0 +1,8 @@
+<loadFolders>
+  <v1.7>
+    <li>/</li>
+    <li IfModActive="AzraelGodKing.Strata">Strata</li>
+    <li IfModActive="AzraelGodKing.Strata">Strata/1.7</li>
+    <li IfModActive="astryl.AsAboveSoBelow2">AASB/1.7</li>
+  </v1.7>
+</loadFolders>

@@ -1,0 +1,4 @@
+CSparse.NET 4.4.1 (unmodified NuGet package, netstandard2.0 build).
+Copyright Christian Woltering, Timothy A. Davis and contributors.
+Source: https://github.com/wo80/CSparse.NET/tree/c05df7b5da65314ed01f42c62f93808cf4781902
+License: LGPL-2.1-only (see CSparse-LICENSE.txt and package metadata).

@@ -1,0 +1,7 @@
+<LanguageData>
+  <CH4_LayeredAir_Settings>Layered Air</CH4_LayeredAir_Settings>
+  <CH4_LayeredAir_Enable>Enable atmosphere exchange between floors</CH4_LayeredAir_Enable>
+  <CH4_LayeredAir_StrataDescription>Strata equipment and events use Atmosphere Overhaul gases on every floor. Floor height is {0} m.</CH4_LayeredAir_StrataDescription>
+  <CH4_LayeredAir_Momentum>Transport momentum and vertical wind between floors</CH4_LayeredAir_Momentum>
+  <CH4_LayeredAir_Settling>Allow special gases to rise or settle</CH4_LayeredAir_Settling>
+</LanguageData>

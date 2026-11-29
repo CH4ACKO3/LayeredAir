@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <CH4_AO_Strata_DeepGas.label>深层气体</CH4_AO_Strata_DeepGas.label>
+  <CH4_AO_Strata_Methane.label>甲烷</CH4_AO_Strata_Methane.label>
+  <CH4_AO_Strata_BlackDamp.label>窒息气体</CH4_AO_Strata_BlackDamp.label>
+  <CH4_AO_Strata_Spores.label>孢子</CH4_AO_Strata_Spores.label>
+  <CH4_AO_Strata_Steam.label>蒸汽</CH4_AO_Strata_Steam.label>
+  <CH4_AO_Strata_CarbonDioxide.label>二氧化碳</CH4_AO_Strata_CarbonDioxide.label>
+  <CH4_AO_Strata_Nitrogen.label>氮气</CH4_AO_Strata_Nitrogen.label>
+  <CH4_AO_Strata_Argon.label>氩气</CH4_AO_Strata_Argon.label>
+</LanguageData>

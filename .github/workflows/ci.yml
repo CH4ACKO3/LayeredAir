@@ -1,0 +1,51 @@
+name: Build Workshop packages
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: andriivitiv/setup-steamcmd@afc45f145b95c175c3a3862d3ca84756537d48e8 # v1
+        id: steam
+      - name: Download Workshop references
+        shell: pwsh
+        env:
+          STEAMCMD: ${{ steps.steam.outputs.executable }}
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'steam'
+          & $env:STEAMCMD +force_install_dir $dir +login anonymous +workshop_download_item 294100 3830470974 +workshop_download_item 294100 3762844292 +workshop_download_item 294100 3776015553 +quit
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Compile and package
+        shell: pwsh
+        run: |
+          $mods = Join-Path $env:RUNNER_TEMP 'steam/steamapps/workshop/content/294100'
+          $out = Join-Path $env:RUNNER_TEMP 'assemblies'
+          foreach ($module in 'Strata','AASB','AOFixes') {
+            $project = Get-Item "$module/Source/*.csproj"
+            dotnet build $project.FullName -c Release -warnaserror -p:UseReferencePackages=true "-p:WorkshopDir=$mods" -o "$out/$module"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          python Tools/package.py --assemblies $out --output artifacts
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: workshop-packages
+          path: artifacts/*.zip
+          if-no-files-found: error
+          retention-days: 30

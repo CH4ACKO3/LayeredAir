@@ -1,0 +1,13 @@
+<ModMetaData>
+  <name>Atmosphere Overhaul — Local Fixes</name>
+  <packageId>ch4acko3.atmospherefixes</packageId>
+  <author>CH4AcKO3</author>
+  <modVersion>1.0.0</modVersion>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl></li>
+    <li><packageId>acutus.AtmosphereOverhaul.release</packageId><displayName>Atmosphere Overhaul</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3830470974</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>acutus.AtmosphereOverhaul.release</li><li>ch4acko3.compatibility20261106</li></loadAfter>
+  <description>Preserves saved atmosphere fields, recovers failed ocean-current solves, limits radiator overshoot in the AO Dubs integrations, and restores the wall fan indicator.</description>
+</ModMetaData>

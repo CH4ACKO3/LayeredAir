@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AtmosphereOverhaul.Gases.AtmosphereGasDef Name="CH4_StrataGasBase" Abstract="True">
+    <storageMode>ManagedScalar</storageMode>
+    <maxDensity>255</maxDensity>
+    <activeThreshold>1</activeThreshold>
+    <renderSetting>
+      <renderMode>TintedQuads</renderMode>
+      <renderTexturePath>Things/Gas/BlindSmoke</renderTexturePath>
+      <maxRenderDensity>255</maxRenderDensity>
+    </renderSetting>
+    <AO_transferSetting>
+      <advectionRate>1</advectionRate>
+      <diffusionRate>0.4</diffusionRate>
+      <naturalVanishRatePerTick>0</naturalVanishRatePerTick>
+      <unroofedRelativeVanishPerTick>0.0487</unroofedRelativeVanishPerTick>
+      <extinctionDensityFraction>0</extinctionDensityFraction>
+    </AO_transferSetting>
+    <workerClasses><li>StrataAOPrototype.StrataGasEffects</li></workerClasses>
+  </AtmosphereOverhaul.Gases.AtmosphereGasDef>
+  <AtmosphereOverhaul.Gases.AtmosphereGasDef ParentName="CH4_StrataGasBase">
+    <defName>CH4_AO_Strata_DeepGas</defName><label>deep gas</label><maxDensity>765</maxDensity>
+    <renderSetting><color>(0.45,0.82,0.18)</color></renderSetting>
+  </AtmosphereOverhaul.Gases.AtmosphereGasDef>
+  <AtmosphereOverhaul.Gases.AtmosphereGasDef ParentName="CH4_StrataGasBase">
+    <defName>CH4_AO_Strata_Methane</defName><label>methane</label>
+    <renderSetting><color>(0.95,0.78,0.15)</color></renderSetting>
+  </AtmosphereOverhaul.Gases.AtmosphereGasDef>
+  <AtmosphereOverhaul.Gases.AtmosphereGasDef ParentName="CH4_StrataGasBase">
+    <defName>CH4_AO_Strata_BlackDamp</defName><label>black damp</label>
+    <renderSetting><color>(0.42,0.32,0.55)</color></renderSetting>
+  </AtmosphereOverhaul.Gases.AtmosphereGasDef>
+  <AtmosphereOverhaul.Gases.AtmosphereGasDef ParentName="CH4_StrataGasBase">
+    <defName>CH4_AO_Strata_Spores</defName><label>spores</label>
+    <renderSetting><color>(0.35,0.92,0.38)</color></renderSetting>
+  </AtmosphereOverhaul.Gases.AtmosphereGasDef>
+  <AtmosphereOverhaul.Gases.AtmosphereGasDef ParentName="CH4_StrataGasBase">
+    <defName>CH4_AO_Strata_Steam</defName><label>steam</label>
+    <renderSetting><color>(0.82,0.90,0.98)</color></renderSetting>
+  </AtmosphereOverhaul.Gases.AtmosphereGasDef>
+  <AtmosphereOverhaul.Gases.AtmosphereGasDef ParentName="CH4_StrataGasBase">
+    <defName>CH4_AO_Strata_CarbonDioxide</defName><label>carbon dioxide</label>
+    <renderSetting><color>(0.55,0.58,0.68)</color></renderSetting>
+  </AtmosphereOverhaul.Gases.AtmosphereGasDef>
+  <AtmosphereOverhaul.Gases.AtmosphereGasDef ParentName="CH4_StrataGasBase">
+    <defName>CH4_AO_Strata_Nitrogen</defName><label>nitrogen</label>
+    <renderSetting><renderMode>None</renderMode></renderSetting>
+    <AO_transferSetting><scheduled>false</scheduled><unroofedRelativeVanishPerTick>0</unroofedRelativeVanishPerTick></AO_transferSetting>
+  </AtmosphereOverhaul.Gases.AtmosphereGasDef>
+  <AtmosphereOverhaul.Gases.AtmosphereGasDef ParentName="CH4_StrataGasBase">
+    <defName>CH4_AO_Strata_Argon</defName><label>argon</label>
+    <renderSetting><renderMode>None</renderMode></renderSetting>
+    <AO_transferSetting><scheduled>false</scheduled><unroofedRelativeVanishPerTick>0</unroofedRelativeVanishPerTick></AO_transferSetting>
+  </AtmosphereOverhaul.Gases.AtmosphereGasDef>
+</Defs>

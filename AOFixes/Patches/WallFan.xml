@@ -1,0 +1,9 @@
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AO_WallFan"]/comps/li/compClass[text()="AtmosphereOverhaul.Buildings.CompFanIndicator"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AO_WallFan"]/comps</xpath>
+      <value><li Class="CompProperties_Glower"><compClass>AtmosphereOverhaul.Buildings.CompFanIndicator</compClass></li></value>
+    </nomatch>
+  </Operation>
+</Patch>

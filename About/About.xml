@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Atmosphere Overhaul — Layered Air</name>
+  <author>CH4AcKO3</author>
+  <packageId>ch4acko3.layeredair</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modVersion>1.0.0</modVersion>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl></li>
+    <li><packageId>acutus.AtmosphereOverhaul.release</packageId><displayName>Atmosphere Overhaul</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3830470974</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter>
+    <li>acutus.AtmosphereOverhaul.release</li>
+    <li>ch4acko3.atmospherefixes</li>
+    <li>AzraelGodKing.Strata</li>
+    <li>astryl.AsAboveSoBelow2</li>
+  </loadAfter>
+  <description>Connects Atmosphere Overhaul air pressure, heat, moisture, oxygen and trace gases across floors. Enable with Strata or As Above, So Below II. On Strata maps it also integrates ventilation equipment, special gases and gravship atmospheres.</description>
+</ModMetaData>
